@@ -1,6 +1,6 @@
 import { CheckCircle2 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { CourseArt } from '@/components/brand/CourseArt'
+import { CourseCover } from '@/components/course/CourseCover'
 import { Badge } from '@/components/ui/badge'
 import { Card } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
@@ -18,8 +18,7 @@ export function EnrolledCourseCard({ enrollment }) {
 
   return (
     <Card as="li" className="float-hover group relative flex flex-col overflow-hidden p-2">
-      <CourseArt color={style.color} className="aspect-[16/8] w-full rounded-[1.4rem]" />
-      <div className="flex flex-1 flex-col px-3.5 pt-4 pb-3">
+<CourseCover course={course} className="aspect-[16/8] w-full rounded-[1.4rem]" />      <div className="flex flex-1 flex-col px-3.5 pt-4 pb-3">
         <div className="flex items-center justify-between gap-2">
           <LevelLabel level={course.level} className={style.text} />
           {finished && <Badge variant="success"><CheckCircle2 aria-hidden="true" />Terminé</Badge>}

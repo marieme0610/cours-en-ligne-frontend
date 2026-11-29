@@ -1,6 +1,6 @@
 import { BookOpen, Clock } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { CourseArt } from '@/components/brand/CourseArt'
+import { CourseCover } from './CourseCover'
 import { Avatar } from '@/components/ui/avatar'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -18,8 +18,7 @@ export function CourseCard({ course }) {
         {course.thumbnail_url ? (
           <img src={course.thumbnail_url} alt="" className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
         ) : (
-          <CourseArt color={style.color} className="aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-105" />
-        )}
+<CourseCover course={course} className="aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-105" />        )}
         {course.category && (
           <span className="glass absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-white">
             <span aria-hidden="true" className={`size-1.5 rounded-full ${style.dot}`} />

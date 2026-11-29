@@ -5,7 +5,7 @@ import { getMyEnrollments } from '@/api/enrollments'
 import { useAuth } from '@/auth/AuthContext'
 import { ErrorState, LoadingState } from '@/components/app/LoadingState'
 import { StatCard } from '@/components/app/StatCard'
-import { CourseArt } from '@/components/brand/CourseArt'
+import { CourseCover } from '@/components/course/CourseCover'
 import { CourseCard } from '@/components/course/CourseCard'
 import { EnrolledCourseCard } from '@/components/course/EnrolledCourseCard'
 import { Button } from '@/components/ui/button'
@@ -42,8 +42,7 @@ export function LearnerDashboardPage() {
       <div className="mt-8 grid gap-4 lg:grid-cols-3">
         {resume ? (
           <Card as="section" aria-labelledby="resume-title" className="grid overflow-hidden p-2 sm:grid-cols-[15rem_1fr] lg:col-span-2 lg:row-span-2">
-            <CourseArt color={categoryStyle(resume.course.category).color} className="h-44 w-full rounded-[1.4rem] sm:h-full" />
-            <div className="flex flex-col p-5">
+<CourseCover course={resume.course} className="h-44 w-full rounded-[1.4rem] sm:h-full" />            <div className="flex flex-col p-5">
               <p className="text-sm text-muted-foreground">Reprendre</p>
               <h2 id="resume-title" className="mt-1 text-2xl font-semibold">{resume.course.title}</h2>
               <div className="mt-4 flex items-center gap-3">
