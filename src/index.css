@@ -1,0 +1,329 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+/*
+ * Thème shadcn/ui "verre liquide".
+ *
+ * 1. PALETTES : on choisit la palette avec un attribut sur <html> (voir index.html) :
+ *    <html data-palette="aurore">  → aurore | emeraude | corail | bronze
+ *    Chaque palette ne définit que ses couleurs d'accent et ses lumières de fond.
+ * 2. MODE CLAIR : activé quand la case #theme-light est cochée (voir ThemeToggle),
+ *    sans useState, grâce au sélecteur CSS :has().
+ */
+
+/* ---------- Aurore (violet → cyan), palette par défaut ---------- */
+:root,
+[data-palette="aurore"] {
+  --grad-from: #d8ccff;
+  --grad-via: #8b8cf8;
+  --grad-to: #22c7e6;
+  --on-grad: #0b0a1c;
+  --grad-glow: rgb(129 140 248 / 0.6);
+  --brand-primary: #a5b4fc;
+  --brand-accent-fg: #c7d2fe;
+  --brand-primary-light: #5048e5;
+  --brand-accent-fg-light: #3f37c9;
+  --bg-dark: #0a0a17;
+  --bg-light: #eef0f8;
+  --mesh-1-dark: rgb(139 92 246 / 0.32);
+  --mesh-2-dark: rgb(34 211 238 / 0.2);
+  --mesh-3-dark: rgb(236 72 153 / 0.14);
+  --mesh-1-light: rgb(167 139 250 / 0.38);
+  --mesh-2-light: rgb(103 232 249 / 0.35);
+  --mesh-3-light: rgb(244 114 182 / 0.2);
+}
+
+/* ---------- Émeraude (vert d'eau → émeraude) ---------- */
+[data-palette="emeraude"] {
+  --grad-from: #c6f6de;
+  --grad-via: #34d399;
+  --grad-to: #0f9f78;
+  --on-grad: #04140d;
+  --grad-glow: rgb(52 211 153 / 0.55);
+  --brand-primary: #6ee7b7;
+  --brand-accent-fg: #a7f3d0;
+  --brand-primary-light: #047857;
+  --brand-accent-fg-light: #065f46;
+  --bg-dark: #07110d;
+  --bg-light: #edf5f0;
+  --mesh-1-dark: rgb(16 185 129 / 0.28);
+  --mesh-2-dark: rgb(56 189 248 / 0.16);
+  --mesh-3-dark: rgb(163 230 53 / 0.12);
+  --mesh-1-light: rgb(52 211 153 / 0.35);
+  --mesh-2-light: rgb(125 211 252 / 0.35);
+  --mesh-3-light: rgb(190 242 100 / 0.25);
+}
+
+/* ---------- Corail (pêche → corail → framboise) ---------- */
+[data-palette="corail"] {
+  --grad-from: #ffd9b8;
+  --grad-via: #fb7185;
+  --grad-to: #e11d63;
+  --on-grad: #1f0a10;
+  --grad-glow: rgb(251 113 133 / 0.55);
+  --brand-primary: #fda4af;
+  --brand-accent-fg: #fecdd3;
+  --brand-primary-light: #e11d48;
+  --brand-accent-fg-light: #9f1239;
+  --bg-dark: #120a0f;
+  --bg-light: #fbf1ef;
+  --mesh-1-dark: rgb(251 113 133 / 0.28);
+  --mesh-2-dark: rgb(251 146 60 / 0.2);
+  --mesh-3-dark: rgb(168 85 247 / 0.16);
+  --mesh-1-light: rgb(253 164 175 / 0.45);
+  --mesh-2-light: rgb(253 186 116 / 0.4);
+  --mesh-3-light: rgb(216 180 254 / 0.3);
+}
+
+/* ---------- Bronze (la version précédente, titane et or) ---------- */
+[data-palette="bronze"] {
+  --grad-from: #f3d7a3;
+  --grad-via: #d1a462;
+  --grad-to: #9c7440;
+  --on-grad: #1a1408;
+  --grad-glow: rgb(200 155 91 / 0.65);
+  --brand-primary: #d4ae72;
+  --brand-accent-fg: #e9cb95;
+  --brand-primary-light: #a67a3d;
+  --brand-accent-fg-light: #7a5527;
+  --bg-dark: #0d0e11;
+  --bg-light: #eeece7;
+  --mesh-1-dark: rgb(200 155 91 / 0.28);
+  --mesh-2-dark: rgb(110 130 165 / 0.26);
+  --mesh-3-dark: rgb(160 120 200 / 0.14);
+  --mesh-1-light: rgb(214 170 105 / 0.35);
+  --mesh-2-light: rgb(150 168 196 / 0.4);
+  --mesh-3-light: rgb(200 170 230 / 0.25);
+}
+
+/* ---------- Mode sombre (par défaut) : les variables lues par shadcn ---------- */
+:root {
+  --radius: 1rem;
+  --background: var(--bg-dark);
+  --foreground: #eceaf2;
+  --card: rgb(255 255 255 / 0.055);
+  --card-solid: #16171d;
+  --card-foreground: #eceaf2;
+  --popover: #17181f;
+  --popover-foreground: #eceaf2;
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--on-grad);
+  --secondary: rgb(255 255 255 / 0.07);
+  --secondary-foreground: #eceaf2;
+  --muted: rgb(255 255 255 / 0.06);
+  --muted-foreground: #9ea1ae;
+  --accent: color-mix(in srgb, var(--grad-via) 16%, transparent);
+  --accent-foreground: var(--brand-accent-fg);
+  --destructive: #f0706a;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.14);
+  --ring: var(--grad-via);
+  --glass-highlight: rgb(255 255 255 / 0.14);
+  --glass-shadow: 0 24px 60px -24px rgb(0 0 0 / 0.6);
+  --mesh-1: var(--mesh-1-dark);
+  --mesh-2: var(--mesh-2-dark);
+  --mesh-3: var(--mesh-3-dark);
+  color-scheme: dark;
+}
+
+/* ---------- Mode clair ---------- */
+:root:has(#theme-light:checked) {
+  --background: var(--bg-light);
+  --foreground: #1b1c22;
+  --card: rgb(255 255 255 / 0.62);
+  --card-solid: #ffffff;
+  --card-foreground: #1b1c22;
+  --popover: #ffffff;
+  --popover-foreground: #1b1c22;
+  --primary: var(--brand-primary-light);
+  --primary-foreground: #ffffff;
+  --secondary: rgb(20 22 28 / 0.05);
+  --secondary-foreground: #1b1c22;
+  --muted: rgb(20 22 28 / 0.05);
+  --muted-foreground: #5c6069;
+  --accent: color-mix(in srgb, var(--brand-primary-light) 12%, transparent);
+  --accent-foreground: var(--brand-accent-fg-light);
+  --destructive: #c8433c;
+  --border: rgb(20 22 28 / 0.1);
+  --input: rgb(20 22 28 / 0.16);
+  --ring: var(--brand-primary-light);
+  --glass-highlight: rgb(255 255 255 / 0.95);
+  --glass-shadow: 0 24px 60px -28px rgb(40 40 70 / 0.25);
+  --mesh-1: var(--mesh-1-light);
+  --mesh-2: var(--mesh-2-light);
+  --mesh-3: var(--mesh-3-light);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-solid: var(--card-solid);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-3xl: calc(var(--radius) + 18px);
+}
+
+@theme {
+  /* Une teinte par catégorie, utilisée en lueur et en accent */
+  --color-web: #7aa2ff;
+  --color-data: #e6c38a;
+  --color-design: #e58fb5;
+  --color-office: #a99bff;
+  --color-success: #5fcf9a;
+
+  --font-display: "Sora", system-ui, sans-serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+  }
+
+  /* Le fond "liquide" : trois taches de lumière floues, fixes derrière tout le site */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(40rem 30rem at 12% 8%, var(--mesh-1), transparent 70%),
+      radial-gradient(36rem 28rem at 90% 20%, var(--mesh-2), transparent 70%),
+      radial-gradient(40rem 30rem at 60% 100%, var(--mesh-3), transparent 70%);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Une surface en verre : fond translucide, flou derrière, reflet en haut */
+@utility glass {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
+}
+
+/* Le dégradé de la palette, pour les éléments importants (boutons, onglet actif…) */
+@utility brand {
+  background-image: linear-gradient(135deg, var(--grad-from) 0%, var(--grad-via) 50%, var(--grad-to) 100%);
+  color: var(--on-grad);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 10px 28px -10px var(--grad-glow);
+}
+
+@utility text-brand {
+  background-image: linear-gradient(120deg, var(--grad-from), var(--grad-via) 55%, var(--grad-to));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Carte qui flotte un peu plus haut au survol */
+@utility float-hover {
+  @apply transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-hover { transition: none; }
+}
+
+/*
+ * Couverture de cours, 100 % CSS (pas d'image) :
+ * une lueur de la couleur de la catégorie, une sphère et un panneau de verre.
+ * <div className="cover cover-web">…icône…</div>
+ */
+.cover {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(70% 90% at 25% 15%, color-mix(in srgb, var(--cover-color) 55%, transparent), transparent 70%),
+    #121319;
+}
+
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 30% 10% 20% 36%;
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.04));
+  border: 1px solid rgb(255 255 255 / 0.25);
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  top: 12%;
+  width: 34%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, var(--cover-color) 32%, #1a1b20 100%);
+}
+
+.cover-icon {
+  position: absolute;
+  right: 15%;
+  bottom: 30%;
+  z-index: 1;
+  width: 2.25rem;
+  height: 2.25rem;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.cover-web { --cover-color: #7aa2ff; }
+.cover-data { --cover-color: #e6c38a; }
+.cover-design { --cover-color: #e58fb5; }
+.cover-office { --cover-color: #a99bff; }

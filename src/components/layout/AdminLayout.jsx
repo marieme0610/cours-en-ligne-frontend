@@ -1,0 +1,55 @@
+import { FolderTree, Search, UserRound, Users } from 'lucide-react'
+import { NavLink, Outlet } from 'react-router-dom'
+import { Logo } from '@/components/brand/Logo'
+import { UserMenu } from './UserMenu'
+import { VerifyEmailBanner } from './VerifyEmailBanner'
+
+/*
+ * NavLink (React Router) donne { isActive } à la fonction className :
+ * l'onglet de la page en cours est surligné avec le dégradé de la palette.
+ */
+function pillClass({ isActive }) {
+  if (isActive) {
+    return 'brand flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap'
+  }
+  return 'flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground'
+}
+
+/** Espace administration : en-tête en verre et onglets en pilules. */
+export function AdminLayout() {
+  return (
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-6">
+        <div className="glass mx-auto flex max-w-6xl flex-col gap-2 rounded-[1.75rem] p-2 lg:h-16 lg:flex-row lg:items-center lg:justify-between lg:rounded-full">
+          <div className="flex items-center justify-between gap-3 pl-2 lg:contents">
+            <Logo to="/admin/users" />
+            <UserMenu />
+          </div>
+          <nav aria-label="Sections" className="flex gap-1 overflow-x-auto lg:order-2">
+            <NavLink to="/admin/users" className={pillClass}>
+              <Users aria-hidden="true" className="size-4" />
+              Utilisateurs
+            </NavLink>
+            <NavLink to="/admin/categories" className={pillClass}>
+              <FolderTree aria-hidden="true" className="size-4" />
+              Catégories
+            </NavLink>
+            <NavLink to="/catalog" className={pillClass}>
+              <Search aria-hidden="true" className="size-4" />
+              Catalogue
+            </NavLink>
+            <NavLink to="/profile" className={pillClass}>
+              <UserRound aria-hidden="true" className="size-4" />
+              Profil
+            </NavLink>
+          </nav>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:py-12">
+        <VerifyEmailBanner />
+        <Outlet />
+      </main>
+    </div>
+  )
+}
