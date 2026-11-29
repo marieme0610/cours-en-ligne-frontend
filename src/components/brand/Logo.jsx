@@ -20,10 +20,10 @@ export function LogoMark({ className }) {
 
 export function Logo({ to = '/' }) {
   return (
-    <Link to={to} className="inline-flex items-center gap-2.5" aria-label="Cours Alygne, accueil">
+    <Link to={to} className="inline-flex items-center gap-2.5" aria-label="Jàng, accueil">
       <LogoMark />
       <span className="leading-none">
-        <span className="block font-display text-[15px] font-semibold tracking-[0.18em]">ALYGNE</span>
+        <span className="block font-display text-[15px] font-semibold tracking-[0.18em]">JÀNG</span>
         <span className="mt-1 block text-[10px] font-medium text-muted-foreground">Cours en ligne · Sénégal</span>
       </span>
     </Link>

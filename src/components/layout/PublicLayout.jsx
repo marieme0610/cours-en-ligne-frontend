@@ -107,8 +107,7 @@ export function PublicLayout() {
               </ul>
             </div>
           </div>
-          <p className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground">© 2026 Alygne Sénégal · Tous droits réservés</p>
-        </div>
+<p className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground">© 2026 Jàng Sénégal · Tous droits réservés</p>        </div>
       </footer>
     </div>
   )
